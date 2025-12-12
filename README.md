@@ -66,3 +66,21 @@
 ![alt text](image.png)
 
 ![alt text](image-1.png)
+
+## Стратегия развертывания
+
+Выбрана Canary с распределением трафика
+
+Две версии модели:
+
+docker build -t ml-service:v1.0.0 --build-arg MODEL_VERSION=v1.0.0 .
+docker build -t ml-service:v1.1.0 --build-arg MODEL_VERSION=v1.1.0 .
+
+Запустим через `docker compose up`
+Веса определены в nginx.conf (9:1)
+
+Проверим логи:
+
+![alt text](image-2.png)
+
+Видно, что в основном вызывалась версия v1, но также есть и один вызов v2

@@ -7,7 +7,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-ENV MODEL_VERSION=v1.0.0
+ARG MODEL_VERSION=v1.0.0
+ENV MODEL_VERSION=${MODEL_VERSION}
 
 EXPOSE 8000
 
