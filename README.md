@@ -88,3 +88,7 @@ docker build -t ml-service:v1.1.0 --build-arg MODEL_VERSION=v1.1.0 .
 После выкатки образ доступен в github-registry (см packages):
 
 ![alt text](image-3.png)
+
+В процессе проверяется /health
+
+![alt text](image-4.png)
