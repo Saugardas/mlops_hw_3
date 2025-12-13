@@ -84,3 +84,7 @@ docker build -t ml-service:v1.1.0 --build-arg MODEL_VERSION=v1.1.0 .
 ![alt text](image-2.png)
 
 Видно, что в основном вызывалась версия v1, но также есть и один вызов v2
+
+После выкатки образ доступен в github-registry (см packages):
+
+![alt text](image-3.png)

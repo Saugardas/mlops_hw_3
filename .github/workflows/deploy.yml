@@ -33,3 +33,10 @@ jobs:
             MODEL_VERSION=v1.0.0
           tags: ghcr.io/${{ env.OWNER }}/${{ github.event.repository.name }}:v1.0.0
           push: true
+
+      - name: Run container and test /health
+        run: |
+          docker run -d --name ml-test -p 8000:8000 ghcr.io/saugardas/mlops_hw_3:v1.0.0
+          sleep 5
+          curl -f http://localhost:8000/health
+          docker stop ml-test && docker rm ml-test
